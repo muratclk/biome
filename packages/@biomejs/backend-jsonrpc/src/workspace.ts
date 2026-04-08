@@ -2147,7 +2147,7 @@ See https://biomejs.dev/linter/rules/no-excessive-lines-per-file
 	 */
 	noExcessiveLinesPerFile?: NoExcessiveLinesPerFileConfiguration;
 	/**
-	* Succinct description of the rule.
+	* Limit the number of classes in a selector.
 See https://biomejs.dev/linter/rules/no-excessive-selector-classes 
 	 */
 	noExcessiveSelectorClasses?: NoExcessiveSelectorClassesConfiguration;
@@ -2535,11 +2535,6 @@ See https://biomejs.dev/linter/rules/use-spread
 See https://biomejs.dev/linter/rules/use-unicode-regex 
 	 */
 	useUnicodeRegex?: UseUnicodeRegexConfiguration;
-	/**
-	* Require var declarations to appear at the top of their containing scope.
-See https://biomejs.dev/linter/rules/use-vars-on-top 
-	 */
-	useVarsOnTop?: UseVarsOnTopConfiguration;
 	/**
 	* Enforce consistent defineProps declaration style.
 See https://biomejs.dev/linter/rules/use-vue-consistent-define-props-declaration 
@@ -7568,7 +7563,15 @@ export interface NoExcessiveLinesPerFileOptions {
 	 */
 	skipBlankLines?: boolean;
 }
-export type NoExcessiveSelectorClassesOptions = {};
+export interface NoExcessiveSelectorClassesOptions {
+	/**
+	* The maximum number of class selectors allowed in a single selector.
+
+This option is required to enable the rule.
+Use `0` to disallow class selectors entirely. 
+	 */
+	maxClasses?: number;
+}
 export type NoFloatingClassesOptions = {};
 export type NoFloatingPromisesOptions = {};
 export type NoForInOptions = {};
